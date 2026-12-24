@@ -1,20 +1,10 @@
-# Radiation: Isoform-aware differential expression and gene-set analysis
+# Radiation: Isoform-specific differential expression and gene-set analysis
 
 **Statistical methods for detecting transcript-specific responses to radiotherapy in paired transcriptomic data**
 
 This repository accompanies the 2016 bioRxiv preprint by **Chaitanya R. Acharya, Kouros Owzar, Janet K. Horton and Andrew S. Allen**, which introduces two related score-test methods for identifying radiation-associated changes in gene expression and biological pathways without first collapsing transcript isoforms to a single gene-level expression value.
 
 [Preprint (bioRxiv)](https://doi.org/10.1101/086322) · [Full preprint PDF](https://www.biorxiv.org/content/10.1101/086322v1.full.pdf) · [Supplementary methods](./supplementary_material.pdf) · [Public dataset (GSE65505)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE65505)
-
-## Contents
-
-- [Scientific motivation](#scientific-motivation)
-- [Statistical framework](#statistical-framework)
-- [Simulation studies](#simulation-studies)
-- [Application to breast cancer](#application-to-breast-cancer)
-- [Repository contents](#repository-contents)
-- [Reproducibility and future development](#reproducibility-and-future-development)
-- [Citation](#citation)
 
 ## Scientific motivation
 
@@ -25,7 +15,7 @@ The methods in this study jointly analyze transcript expression from paired samp
 1. **Differentially expressed genes:** changes in the overall expression of a gene, differences in the response among its isoforms, or both.
 2. **Differentially enriched gene sets:** changes shared across a biological pathway, together with gene-specific and isoform-specific responses within that pathway.
 
-The approach builds on the mixed-model score-testing framework previously introduced in [JAGUAR](https://github.com/cramanuj/JAGUAR), adapting the statistical idea to paired observations and heterogeneous transcript-level responses. Unlike JAGUAR, which addresses multi-tissue genetic associations, this work focuses on expression changes associated with a paired biological perturbation.
+This approach builds on the mixed-model score-testing framework previously introduced in [JAGUAR](https://github.com/cramanuj/JAGUAR), adapting the statistical idea to paired observations and heterogeneous transcript-level responses. Unlike JAGUAR, which addresses multi-tissue genetic associations, this work focuses on expression changes associated with a paired biological perturbation.
 
 ## Statistical framework
 
@@ -56,7 +46,7 @@ H_0: \beta = 0,\quad \gamma = 0.
 
 This asks whether there is evidence of either a shared treatment-associated shift in expression or a heterogeneous response across the isoforms of the gene. Under the null, the model contains expression baselines and the subject random intercept, but no radiation-associated terms.
 
-### 2. Isoform-aware gene-set analysis
+### 2. Isoform-speciific gene-set analysis
 
 For a predefined collection of functionally related genes, the model is extended to:
 
@@ -145,33 +135,7 @@ The investigators considered 24 oncogenic signaling pathways and 7 tumor microen
 
 These are findings for the selected pathways in the original paired cohort, not a claim of universal superiority or confirmation of response-predictive biomarkers. Independent validation is needed for any clinical application.
 
-## Repository contents
-
-This is the manuscript and supplementary-methods archive.
-
-| File(s) | Description |
-| --- | --- |
-| [`bioarchive_acharya_et_al.pdf`](./bioarchive_acharya_et_al.pdf) | Manuscript PDF preserved in this repository |
-| [`bioarchive_acharya_et_al.tex`](./bioarchive_acharya_et_al.tex) | LaTeX manuscript source |
-| [`supplementary_material.pdf`](./supplementary_material.pdf) | Mathematical derivations, null-simulation results and comparative methods |
-| [`bioarchive_acharya_et_al.bib`](./bioarchive_acharya_et_al.bib) | Bibliographic references |
-| [`Figure1a.pdf`](./Figure1a.pdf), [`Figure1b.pdf`](./Figure1b.pdf) | Differential expression simulation performance |
-| [`Figure2a.pdf`](./Figure2a.pdf), [`Figure2b.pdf`](./Figure2b.pdf), [`Figure3.pdf`](./Figure3.pdf) | Gene-set simulation performance |
-| [`Figure4.pdf`](./Figure4.pdf), [`Figure4a.pdf`](./Figure4a.pdf), [`Figure4b.pdf`](./Figure4b.pdf) | Figure files for radiation-associated pathway and signature analyses |
-| `bmc_article.cls`, `bmc_article.bst` | LaTeX class and bibliography style |
-
 The repository PDF is a manuscript version maintained during development; the [bioRxiv preprint](https://www.biorxiv.org/content/10.1101/086322v1.full.pdf) is the canonical public preprint.
-
-## Reproducibility and future development
-
-The original companion analysis-code repository is no longer available. The present repository preserves the scientific manuscript, supplementary derivations and figures, but **does not contain the historical R scripts or an installable R package**.
-
-The relevant sources for reconstructing and validating the analytical workflow are:
-
-1. The full preprint, including both model specifications and simulation designs.
-2. The [repository copy of the supplementary methods](./supplementary_material.pdf), also linked from [bioRxiv](https://www.biorxiv.org/content/biorxiv/suppl/2016/11/08/086322.DC1/086322-1.pdf).
-3. Chapter 4 and Appendix 3 of the 2016 Duke University dissertation, [*Efficient Analysis of Complex, Multi-modal Genomic Data*](https://dukespace.lib.duke.edu/server/api/core/bitstreams/b5527e11-2402-4ec2-9568-0eaeb303c585/content#page=124).
-4. The raw and processed expression data and sample annotations in [GSE65505](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE65505).
 
 A future implementation would require correctly matched sample identifiers, subject and condition metadata, a transcript-to-gene map, and predefined gene-set membership. Any reconstructed implementation should be validated against the original derivations, null simulations, power simulations and reported cohort-level results before use. Software installation instructions will be provided if an executable package is released.
 
@@ -192,4 +156,4 @@ If you refer to the methods or findings, please cite:
 }
 ```
 
-This work is intended for research and methodological development. No software license is asserted by this README; consult the applicable rights and terms for the manuscript, figures and source materials.
+This work is intended for research and methodological development. No software license is asserted by this README. Please consult the applicable rights and terms for the manuscript, figures and source materials.
