@@ -1,4 +1,4 @@
-# Radiation: Isoform-specific differential expression and gene-set analysis
+# Isoform-specific differential expression and gene-set analysis
 
 **Statistical methods for detecting transcript-specific responses to radiotherapy in paired transcriptomic data**
 
